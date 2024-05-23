@@ -2,8 +2,8 @@ You may want to implement your own stuff while using the CoRT APIs. Out of CoRT,
 
 ## War Status
 
-See https://github.com/mascaldotfr/CoRT/blob/main/warstatus/demos/ro_status.py for a full implementation of the warstatus API in your terminal (Linux or Windows) in only 100 lines of code!
+See https://github.com/mascaldotfr/CoRT/blob/main/warstatus/demos/ro_status.py for a full implementation of the warstatus API in your terminal (Mac, Linux or Windows 11+) in only 100 lines of code! It requires the `blessed` python module.
 
 ## Bosses and BZ
 
-See https://github.com/mascaldotfr/CoRT-dc. Note that you will need to update BZ and bosses times from time to time
+See https://github.com/mascaldotfr/CoRT-dc. Note that you will need to update BZ and bosses times from time to time.
