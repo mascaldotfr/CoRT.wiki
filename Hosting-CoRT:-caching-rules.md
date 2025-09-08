@@ -20,6 +20,8 @@ Making my own versioning tool was also another option. But nope.
 
 On top of that, CoRT is considered feature complete as maintaining it (with the addition of discord bots and stuff) is already taking time. Changes will be minimal from now on, as [CLS](https://web.dev/articles/cls?hl=en) and JS performance issues have been fixed recently. Expect only bosses updates and balance changes from times to times.
 
+Some `Cache-Control` magic should be good enough.
+
 ## Spill the beans!
 
 ### Nginx
