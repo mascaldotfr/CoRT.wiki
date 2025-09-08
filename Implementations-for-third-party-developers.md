@@ -8,6 +8,6 @@ See https://github.com/mascaldotfr/CoRT/blob/main/warstatus/demos/ro_status.py f
 
 ## Bosses and BZ
 
-There is no API, as it's very easy to calculate.
+There is no API, as it's very easy to calculate. An unoffical API exist here for scrapers: https://hail.thebus.top/CoRT/var/bosses_api.php
 
 See https://github.com/mascaldotfr/CoRT-dc. Note that you will need to update BZ and bosses times from time to time.
