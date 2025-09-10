@@ -33,9 +33,9 @@ location ^~ /CoRT/ {
                 access_log /var/log/nginx/cortdata.log main;
                 gzip on;
                 add_header Cache-Control "public, max-age=84600, must-revalidate";
-                location ~ /CoRT/js/(trainertools/constants.js|bosses.js) {
-                        # 1h cache for trainer versions and bosses respawns
-                        add_header Cache-Control "public, max-age=3600, must-revalidate";
+                location ~* \.(html|css|js|png|jpg)$ {
+                        # force revalidating against the server every 10 minutes, don't download again if not changed
+                        add_header Cache-Control "public, max-age=600, must-revalidate";
                 }
                 location /CoRT/var {
                         # API stuff always revalidate
@@ -43,7 +43,7 @@ location ^~ /CoRT/ {
                         add_header Cache-Control "no-cache, must-revalidate";
                         add_header Access-Control-Allow-Origin *;
                 }
-                # more stuff, but not relevant for php thingies.
+                # more stuff, but not relevant, for php thingies.
 }
 ```
 
@@ -52,31 +52,52 @@ location ^~ /CoRT/ {
 AI-generated, but makes sense:
 
 ```apache
-# Main /CoRT/ location
-<Location "/CoRT/">
-    CustomLog /var/log/apache2/cortdata.log combined
+# Enable logging for /CoRT/ (Apache doesn't support per-directory access_log like Nginx)
+# You may need to use SetEnvIf + CustomLog to approximate this
+SetEnvIf Request_URI "^/CoRT/" cort_access
 
-    # Enable gzip compression (mod_deflate)
-    SetOutputFilter DEFLATE
+# In your main server config or VirtualHost, define a custom log for CoRT:
+# CustomLog /var/log/apache2/cortdata.log combined env=cort_access
 
-    # Default Cache-Control header
+# Enable gzip compression
+<IfModule mod_deflate.c>
+    <Location "/CoRT/">
+        # Compress text, html, javascript, css, xml
+        AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json
+    </Location>
+</IfModule>
+
+# Default Cache-Control for /CoRT/ (unless overridden)
+<Directory "/var/www/html/CoRT">
+    # Assuming your DocumentRoot is /var/www/html
     Header set Cache-Control "public, max-age=84600, must-revalidate"
-</Location>
+</Directory>
 
-# Specific JS files: trainertools/constants.js and bosses.js
-<LocationMatch "^/CoRT/js/(trainertools/constants\.js|bosses\.js)$">
-    # 1h cache for trainer versions and bosses respawns
-    Header set Cache-Control "public, max-age=3600, must-revalidate"
-</LocationMatch>
+# Override Cache-Control for static assets: html, css, js, png, jpg
+<FilesMatch "\.(html|css|js|png|jpg)$">
+    <If "%{REQUEST_URI} =~ m#^/CoRT/#">
+        Header set Cache-Control "public, max-age=600, must-revalidate"
+    </If>
+</FilesMatch>
 
-# /CoRT/var — API stuff
+# Special handling for /CoRT/var (API stuff)
 <Location "/CoRT/var">
-    # Enable serving pre-compressed .gz files if available (mod_mime + mod_negotiation or mod_headers + mod_rewrite often used)
-    # Apache doesn't have direct "gzip_static" — you may need mod_negotiation or handle via mod_rewrite
-    # Simple approach: let mod_deflate compress on-the-fly (already enabled above), or serve .gz manually
-    # Simpler approach: use nginx (-- mascal)
+    # Enable serving pre-compressed .gz files if available
+    # Apache doesn't have "gzip_static" — closest is mod_negotiation + MultiViews, or use mod_rewrite to serve .gz
+    # Simple approach: if .gz exists and Accept-Encoding allows, serve it
+    <IfModule mod_rewrite.c>
+        RewriteEngine On
+        RewriteCond %{HTTP:Accept-Encoding} gzip
+        RewriteCond %{REQUEST_FILENAME}.gz -f
+        RewriteRule ^(.*)$ $1.gz [L]
+        # Set correct content encoding
+        <FilesMatch "\.gz$">
+            Header set Content-Encoding gzip
+            Header append Vary Accept-Encoding
+        </FilesMatch>
+    </IfModule>
 
-    # Force revalidation
+    # API: no-cache, must-revalidate
     Header set Cache-Control "no-cache, must-revalidate"
 
     # Allow CORS
