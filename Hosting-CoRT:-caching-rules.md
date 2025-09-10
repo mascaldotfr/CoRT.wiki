@@ -34,8 +34,8 @@ location ^~ /CoRT/ {
                 gzip on;
                 add_header Cache-Control "public, max-age=84600, must-revalidate";
                 location ~* \.(html|css|js|png|jpg)$ {
-                        # force revalidating against the server every hour, don't download again if not changed
-                        add_header Cache-Control "public, max-age=3600, must-revalidate";
+                        # Cache 10 mins fresh, then keep showing old version while quietly fetching updates for next visit.
+                        add_header Cache-Control "public, max-age=600, stale-while-revalidate=3600";
                 }
                 location /CoRT/var {
                         # API stuff always revalidate
@@ -76,7 +76,8 @@ SetEnvIf Request_URI "^/CoRT/" cort_access
 # Override Cache-Control for static assets: html, css, js, png, jpg
 <FilesMatch "\.(html|css|js|png|jpg)$">
     <If "%{REQUEST_URI} =~ m#^/CoRT/#">
-        Header set Cache-Control "public, max-age=3600, must-revalidate"
+        # Cache 10 mins fresh, then keep showing old version while quietly fetching updates for next visit.
+        Header set Cache-Control "public, max-age=600, stale-while-revalidate=3600"
     </If>
 </FilesMatch>
 
