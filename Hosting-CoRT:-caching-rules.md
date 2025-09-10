@@ -32,18 +32,20 @@ I use the following location block for CoRT (included the API block on top of th
 location ^~ /CoRT/ {
                 access_log /var/log/nginx/cortdata.log main;
                 gzip on;
-                add_header Cache-Control "public, max-age=84600, must-revalidate";
-                location ~* \.(html|css|js|png|jpg)$ {
-                        # Cache 10 mins fresh, then keep showing old version while quietly fetching updates for next visit.
-                        add_header Cache-Control "public, max-age=600, stale-while-revalidate=3600";
-                }
-                location /CoRT/var {
-                        # API stuff always revalidate
+                location ^~ /CoRT/var {
+                        # API stuff, including JSONs, always revalidate but
+                        # keep in cache if unchanged.  Stops right here for all
+                        # things in /CoRT/var
                         gzip_static on;
                         add_header Cache-Control "no-cache, must-revalidate";
                         add_header Access-Control-Allow-Origin *;
                 }
-                # more stuff, but not relevant, for php thingies.
+                location ~* \.(html|css|js|png|jpg|json)$ {
+                        # Trainer JSONs fall in this rule
+                        # Cache 10 mins fresh, then keep showing old version
+                        # while quietly fetching updates for next visit.
+                        add_header Cache-Control "public, max-age=600, stale-while-revalidate=3600";
+                }
 }
 ```
 
@@ -52,56 +54,42 @@ location ^~ /CoRT/ {
 AI-generated, but makes sense:
 
 ```apache
-# Enable logging for /CoRT/ (Apache doesn't support per-directory access_log like Nginx)
-# You may need to use SetEnvIf + CustomLog to approximate this
-SetEnvIf Request_URI "^/CoRT/" cort_access
-
-# In your main server config or VirtualHost, define a custom log for CoRT:
-# CustomLog /var/log/apache2/cortdata.log combined env=cort_access
-
-# Enable gzip compression
-<IfModule mod_deflate.c>
-    <Location "/CoRT/">
-        # Compress text, html, javascript, css, xml
-        AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json
-    </Location>
-</IfModule>
-
-# Default Cache-Control for /CoRT/ (unless overridden)
-<Directory "/var/www/html/CoRT">
-    # Assuming your DocumentRoot is /var/www/html
-    Header set Cache-Control "public, max-age=84600, must-revalidate"
-</Directory>
-
-# Override Cache-Control for static assets: html, css, js, png, jpg
-<FilesMatch "\.(html|css|js|png|jpg)$">
-    <If "%{REQUEST_URI} =~ m#^/CoRT/#">
-        # Cache 10 mins fresh, then keep showing old version while quietly fetching updates for next visit.
-        Header set Cache-Control "public, max-age=600, stale-while-revalidate=3600"
-    </If>
-</FilesMatch>
-
-# Special handling for /CoRT/var (API stuff)
+# API stuff, including JSONs, always revalidate but
+# keep in cache if unchanged.  Stops right here for all
+# things in /CoRT/var
 <Location "/CoRT/var">
-    # Enable serving pre-compressed .gz files if available
-    # Apache doesn't have "gzip_static" — closest is mod_negotiation + MultiViews, or use mod_rewrite to serve .gz
-    # Simple approach: if .gz exists and Accept-Encoding allows, serve it
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header set Access-Control-Allow-Origin "*"
+
+    # Imitate nginx 'gzip_static on' — serve pre-compressed .gz if exists
     <IfModule mod_rewrite.c>
         RewriteEngine On
-        RewriteCond %{HTTP:Accept-Encoding} gzip
+        RewriteCond %{HTTP:Accept-Encoding} \bgzip\b
         RewriteCond %{REQUEST_FILENAME}.gz -f
-        RewriteRule ^(.*)$ $1.gz [L]
-        # Set correct content encoding
+        RewriteRule ^(.+)$ $1.gz [QSA,L]
         <FilesMatch "\.gz$">
             Header set Content-Encoding gzip
-            Header append Vary Accept-Encoding
+            # Minimal type handling — extend if more mime types needed
+            ForceType application/javascript
+            ForceType text/css
+            ForceType application/json
+            ForceType text/html
         </FilesMatch>
     </IfModule>
-
-    # API: no-cache, must-revalidate
-    Header set Cache-Control "no-cache, must-revalidate"
-
-    # Allow CORS
-    Header set Access-Control-Allow-Origin "*"
 </Location>
+
+# Trainer JSONs fall in this rule
+# Cache 10 mins fresh, then keep showing old version
+# while quietly fetching updates for next visit.
+<LocationMatch "/CoRT/.*\.(html|css|js|png|jpg|json)$">
+    Header set Cache-Control "public, max-age=600, stale-while-revalidate=3600"
+</LocationMatch>
+
+# Global: enable access log and on-the-fly compression for /CoRT/
+CustomLog /var/log/apache2/cortdata.log combined
+<IfModule mod_deflate.c>
+    <Location "/CoRT/">
+        AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/png image/jpeg
+    </Location>
+</IfModule>
 ```
