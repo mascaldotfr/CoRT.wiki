@@ -12,7 +12,7 @@ Because I need to store API files anyway, there is a _faster_ copy at https://ha
 
 For starters on cache busting : https://www.keycdn.com/support/what-is-cache-busting
 
-I'm in this situation because CoRT was meant to be only a single page thing, so back in the day I saw no point in using something like [Vite](https://vite.dev/). Also it has two drawbacks: 
+I'm in this situation because CoRT was meant to be only a single page thing, so back in the day I saw no point in using something like [Vite](https://vite.dev/) to fix the issue. Also it has two drawbacks: 
 
 1. I lose the ability to modify CoRT from anywhere, requiring to have a full JS+npm stack installed, ports publicly opened (yeah, I sometimes use my own VPS to modify CoRT) etc. I don't want to lose that freedom.
 2. The userbase is too small and the issue too rare to refactor everything from the ground up.
