@@ -2,7 +2,7 @@
 
 https://mascaldotfr.github.io/CoRT is slow, because the site resources are stored for only 10 minutes in your browser cache. See also [this page](https://github.com/orgs/community/discussions/11884) for filed complaints.
 
-That leads to :rofl: stuff like issue [#20](https://github.com/mascaldotfr/CoRT/issues/20) where a player hasn't received a balance update, or if you're on Regnum's discord, [check this out](https://discord.com/channels/542061814704373782/542118747901788193/1415012659803324588) (*the javascript behind changed, but not the css*).
+That leads to :rofl: stuff like issue [#20](https://github.com/mascaldotfr/CoRT/issues/20) where a player hasn't received a balance update, or if you're on Regnum's discord, [check this out](https://discord.com/channels/542061814704373782/542118747901788193/1415012659803324588) (*the javascript behind changed, but the accompanying CSS change hasn't*).
 
 Because I need to store API files anyway, there is a _faster_ copy at https://hail.thebus.top/CoRT/. It's not faster actually, it _feels_ faster because it has sensible caching options, and you're more likely to get the freshest update.
 
@@ -12,15 +12,14 @@ Because I need to store API files anyway, there is a _faster_ copy at https://ha
 
 For starters on cache busting : https://www.keycdn.com/support/what-is-cache-busting
 
-CoRT is more complex than you think, with somewhat intricate stuff in places. It's easy to mess up manually versioned assets. 
+I'm in this situation because CoRT was meant to be only a single page thing, so back in the day I saw no point in using something like [Vite](https://vite.dev/). Also it has two drawbacks: 
 
-Another option would be using something like [Vite](https://vite.dev/). But then I lose the ability to modify CoRT from anywhere, requiring to have a full JS+npm stack installed, ports publicly opened (yeah, I sometimes use my own VPS to modify CoRT) etc. I don't want to lose that freedom. Yet it is, IMHO, the right thing(tm) to do.
-
-Making my own versioning tool was also another option. But nope. 
+1. I lose the ability to modify CoRT from anywhere, requiring to have a full JS+npm stack installed, ports publicly opened (yeah, I sometimes use my own VPS to modify CoRT) etc. I don't want to lose that freedom.
+2. The userbase is too small and the issue too rare to refactor everything from the ground up.
 
 ### It's done
 
-On top of that, CoRT is considered feature complete as maintaining it (with the addition of discord bots and stuff) is already taking time. Changes will be minimal from now on, as [CLS](https://web.dev/articles/cls?hl=en) and JS performance issues have been fixed recently. Expect only bosses updates and balance changes from times to times.
+On top of that, CoRT is considered feature complete as maintaining it (with the addition of discord bots and stuff) is already taking time. Changes will be minimal, as more [CLS](https://web.dev/articles/cls?hl=en) and JS performance issues have been fixed recently. Expect only bosses updates and balance changes from times to times.
 
 Some `Cache-Control` magic should be good enough.
 
@@ -44,9 +43,9 @@ location ^~ /CoRT/ {
                 }
                 location ~* \.(html|css|js|png|jpg|json)$ {
                         # Trainer JSONs fall in this rule
-                        # Cache 10 mins fresh, then keep showing old version
-                        # while quietly fetching updates for next visit.
-                        add_header Cache-Control "public, max-age=600, stale-while-revalidate=3600";
+                        # Cache 1h fresh, then keep showing old version while quietly fetching
+                        # updates for the next visit for the next 24 hours.
+                        add_header Cache-Control "public, max-age=3600, stale-while-revalidate=86400";
                 }
 }
 ```
@@ -84,7 +83,7 @@ AI-generated, but makes sense:
 # Cache 10 mins fresh, then keep showing old version
 # while quietly fetching updates for next visit.
 <LocationMatch "/CoRT/.*\.(html|css|js|png|jpg|json)$">
-    Header set Cache-Control "public, max-age=600, stale-while-revalidate=3600"
+    Header set Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
 </LocationMatch>
 
 # Global: enable access log and on-the-fly compression for /CoRT/
