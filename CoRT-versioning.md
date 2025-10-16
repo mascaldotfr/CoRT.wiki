@@ -6,8 +6,8 @@ CoRT versioning is mostly targeted to people hosting CoRT on managed webhosting 
 
 ## Rules
 
-- If `<last balance change game version>` (new trainer dataset) or `<major>` (breaking change in CoRT) have changed, it requires a full deployment.
-- If `<minor>` changed, then you can eventually do changes manually or even discard them (bosses respawns, documentation etc.)
+- If `<last balance change game version>` (new trainer dataset) or `<major>` (breaking change in CoRT) have changed, it requires a full update.
+- If only `<minor>` changed, then you can eventually do changes manually or even discard them (bosses respawns, documentation etc.)
 - If `<last balance change game version>` is changed, then `<major>`.`<minor>` start again from `1.0`
 
 ## Releases candidates
