@@ -39,14 +39,12 @@ cort.thebus.top {
                 file_server {                                                                                                                                                                                  
                         precompressed gzip                                                                                                                                                                     
                 }                                                                                                                                                                                              
-        }                                                                                                                                                                                                      
-                                                                                                                                                                                                               
+        }                                                                                                                                                                                                                                                                                                                                                                        
         # All the rest. Cache 60 mins fresh, then keep showing old version                                                                                                                                     
         # while quietly fetching updates for next visit.                                                                                                                                                       
         handle {                                                                                                                                                                                               
                 header Cache-Control "public, max-age=3600, stale-while-revalidate=86400"                                                                                                                      
-        }                                                                                                                                                                                                      
-                                                                                                                                                                                                               
+        }                                                                                                                                                                                                                                                                                                                                                                                                                    
 }
 ```
 
