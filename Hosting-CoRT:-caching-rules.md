@@ -28,7 +28,9 @@ Some `Cache-Control` magic should be good enough.
 ### Caddy
 
 ```caddy
-cort.thebus.top {                                                                                                                                                                                                                                                                                                                                                                                        
+cort.thebus.top {
+        # [...]
+                                                                                                                                                                                                                                                                                                                                                                              
         # API static stuff, including JSONs. Always revalidate but keep in                                                                                                                                     
         # cache if unchanged. Stops right here for all things in /api/                                                                                                                                         
         handle /api/var/* {                                                                                                                                                                                    
@@ -54,8 +56,7 @@ I use the following location block for CoRT (included the API block on top of th
 
 ```nginx
 location ^~ /CoRT/ {
-                access_log /var/log/nginx/cortdata.log main;
-                gzip on;
+                # [...]
                 location ^~ /CoRT/var {
                         # API stuff, including JSONs, always revalidate but
                         # keep in cache if unchanged.  Stops right here for all
