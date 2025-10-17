@@ -28,18 +28,7 @@ Some `Cache-Control` magic should be good enough.
 ### Caddy
 
 ```caddy
-cort.thebus.top {                                                                                                                                                                                              
-        root * /var/www/cort.thebus.top                                                                                                                                                                                                                                                                                                                                  
-        file_server                                                                                                                                                                                            
-        import gzip                                                                                                                                                                                            
-                                                                                                                                                                                                               
-        # Execute all PHP stuff in /api. CORS and caching is dealt with by PHP                                                                                                                                 
-        # scripts themselves                                                                                                                                                                                   
-        @phpFiles path_regexp phpfiles ^/api/.*\.php$                                                                                                                                                          
-        handle @phpFiles {                                                                                                                                                                                     
-                php_fastcgi unix//run/php/php-fpm.sock                                                                                                                                                         
-        }                                                                                                                                                                                                      
-                                                                                                                                                                                                               
+cort.thebus.top {                                                                                                                                                                                                                                                                                                                                                                                        
         # API static stuff, including JSONs. Always revalidate but keep in                                                                                                                                     
         # cache if unchanged. Stops right here for all things in /api/                                                                                                                                         
         handle /api/var/* {                                                                                                                                                                                    
