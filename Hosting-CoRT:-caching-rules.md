@@ -25,6 +25,40 @@ Some `Cache-Control` magic should be good enough.
 
 ## Spill the beans!
 
+### Caddy
+
+```caddy
+cort.thebus.top {                                                                                                                                                                                              
+        root * /var/www/cort.thebus.top                                                                                                                                                                                                                                                                                                                                  
+        file_server                                                                                                                                                                                            
+        import gzip                                                                                                                                                                                            
+                                                                                                                                                                                                               
+        # Execute all PHP stuff in /api. CORS and caching is dealt with by PHP                                                                                                                                 
+        # scripts themselves                                                                                                                                                                                   
+        @phpFiles path_regexp phpfiles ^/api/.*\.php$                                                                                                                                                          
+        handle @phpFiles {                                                                                                                                                                                     
+                php_fastcgi unix//run/php/php-fpm.sock                                                                                                                                                         
+        }                                                                                                                                                                                                      
+                                                                                                                                                                                                               
+        # API static stuff, including JSONs. Always revalidate but keep in                                                                                                                                     
+        # cache if unchanged. Stops right here for all things in /api/                                                                                                                                         
+        handle /api/var/* {                                                                                                                                                                                    
+                header Cache-Control "no-cache, must-revalidate"                                                                                                                                               
+                header Access-Control-Allow-Origin *                                                                                                                                                           
+                file_server {                                                                                                                                                                                  
+                        precompressed gzip                                                                                                                                                                     
+                }                                                                                                                                                                                              
+        }                                                                                                                                                                                                      
+                                                                                                                                                                                                               
+        # All the rest. Cache 60 mins fresh, then keep showing old version                                                                                                                                     
+        # while quietly fetching updates for next visit.                                                                                                                                                       
+        handle {                                                                                                                                                                                               
+                header Cache-Control "public, max-age=3600, stale-while-revalidate=86400"                                                                                                                      
+        }                                                                                                                                                                                                      
+                                                                                                                                                                                                               
+}
+```
+
 ### Nginx
 
 I use the following location block for CoRT (included the API block on top of that). Most resources are strictly cached and checked daily for a new version. It's 1h for bosses respawns and trainer versions. API files are cached but systematically checked for new versions.
