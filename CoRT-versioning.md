@@ -16,4 +16,12 @@ I would recommend to pick the 1st RC at least then wait for the final version. I
 
 ## Follow changes
 
-You can follow releases through CoRT's ATOM feed at https://github.com/mascaldotfr/CoRT/releases.atom
+- You can follow releases through CoRT's ATOM feed at https://github.com/mascaldotfr/CoRT/releases.atom
+- On Unix-like system, if you have `jq` installed you can get the latest release through:
+```shell
+curl -s https://api.github.com/repos/mascaldotfr/CoRT/tags | jq '.[0].name'
+```
+- On Windows, open powershell instead and use this:
+```powershell
+Write-Host (Invoke-RestMethod -Uri "https://api.github.com/repos/mascaldotfr/CoRT/tags" -UseBasicParsing)[0].name
+```
