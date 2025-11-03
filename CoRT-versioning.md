@@ -2,17 +2,30 @@ CoRT versioning is mostly targeted to people hosting CoRT on managed webhosting 
 
 ## Format
 
-`<last balance change game version>`-`<major>`.`<minor>` (eventually followed by `rcN` for release candidates)
+> [!NOTE]
+> Early stable versions used a different numbering appending CoR last balance change version, but it appeared that's prone to errors so it changed.
+
+
+It's semver with patch level used differently, as patch level is too granular for CoRT:
+
+`<major>`.`<minor>`.`<patch>` (eventually followed by `-rc.N` for release candidates)
+
 
 ## Rules
 
-- If `<last balance change game version>` (new trainer dataset) or `<major>` (breaking change in CoRT) have changed, it requires a full update.
-- If only `<minor>` changed, then you can eventually do changes manually or even discard them (bosses respawns, documentation etc.)
-- If `<last balance change game version>` is changed, then `<major>`.`<minor>` start again from `1.0`
+Depending on how good you are with fiddling with code, only major releases require a full upgrade.
 
-## Releases candidates
+| What changed | Should upgrade ? | Examples |
+|---|---|---|
+|`<major>`| Required if there is no `-rc.N` added | Balance update, breaking API change¹ |
+|`<minor>`| Recommended | Monthly² updates with latest bug fixes and improvements |
+|`<patch>`| **Immediatly** if not 0 | Quick hotfix for something that severely breaks site functionalities that can't wait the next minor update. Should never happen. |
+| `<-rc.N>` | Not recommended, excepted for `-rc.1` with a balance update | Live tests, early balance updates |
 
-I would recommend to pick the 1st RC at least then wait for the final version. It's mostly destined to balance changes, since I always tend to forget something ;)
+### Foot notes
+
+1. API breaks are unlikely to happen at this stage of development; if there is something *really* stable in CoRT that's this.
+2. Monthly updates won't be monthly due to various reasons.
 
 ## Follow changes
 
