@@ -29,22 +29,29 @@ Some `Cache-Control` magic should be good enough.
 
 ```caddy
 cort.thebus.top {
-        # [...]
-                                                                                                                                                                                                                                                                                                                                                                              
-        # API static stuff, including JSONs. Always revalidate but keep in                                                                                                                                     
-        # cache if unchanged. Stops right here for all things in /api/                                                                                                                                         
-        handle /api/var/* {                                                                                                                                                                                    
-                header Cache-Control "no-cache, must-revalidate"                                                                                                                                               
-                header Access-Control-Allow-Origin *                                                                                                                                                           
-                file_server {                                                                                                                                                                                  
-                        precompressed gzip                                                                                                                                                                     
-                }                                                                                                                                                                                              
-        }                                                                                                                                                                                                                                                                                                                                                                        
-        # All the rest. Cache 60 mins fresh, then keep showing old version                                                                                                                                     
-        # while quietly fetching updates for next visit.                                                                                                                                                       
-        handle {                                                                                                                                                                                               
-                header Cache-Control "public, max-age=3600, stale-while-revalidate=86400"                                                                                                                      
-        }                                                                                                                                                                                                                                                                                                                                                                                                                    
+        root * /some/where/cort.thebus.top
+
+        # Execute all PHP stuff in /api/bin. CORS and caching is dealt with by PHP
+        # scripts themselves
+        handle /api/bin/* {
+                php_fastcgi unix//run/php/php-fpm.sock
+        }
+
+        # API static stuff, including JSONs. Always revalidate but keep in
+        # cache if unchanged. Stops right here for all things in /api/
+        handle /api/var/* {
+                header Cache-Control "no-cache, must-revalidate"
+                header Access-Control-Allow-Origin *
+                file_server {
+                        precompressed gzip
+                }
+        }
+
+        # All the rest. Cache 60 mins fresh, then keep showing old version
+        # while quietly fetching updates for next visit.
+        handle {
+                header Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+        }
 }
 ```
 
