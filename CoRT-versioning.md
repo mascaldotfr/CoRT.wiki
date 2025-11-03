@@ -24,7 +24,7 @@ Depending on how good you are with fiddling with code, only major releases requi
 
 ### Foot notes
 
-1. API breaks are unlikely to happen at this stage of development; if there is something *really* stable in CoRT that's this.
+1. API breaks are unlikely to happen at this stage of development; if there is something *really* stable in CoRT that's this. Even when moving APIs around like I did before, I let a few weeks to people to upgrade, see [this](https://github.com/mascaldotfr/CoRT/issues/22) for example.
 2. Monthly updates won't be monthly due to various reasons.
 
 ## Follow changes
