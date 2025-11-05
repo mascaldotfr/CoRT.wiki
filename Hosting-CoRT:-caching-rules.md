@@ -6,9 +6,7 @@ That leads to :rofl: stuff like issue [#20](https://github.com/mascaldotfr/CoRT/
 
 Because I need to store API files anyway, there is a _faster_ copy at https://cort.thebus.top/CoRT/. It's not faster actually, it _feels_ faster because it has sensible caching options, and you're more likely to get the freshest update. Note that I experiment a lot there, so be careful.
 
-## I tried things...
-
-### We mostly cache bust here
+## We mostly cache bust here
 
 For starters on cache busting : https://www.keycdn.com/support/what-is-cache-busting
 
@@ -21,7 +19,7 @@ Custom release tarballs (`CoRT-<version>.tar.gz`) include partial cache busting 
 
 Some `Cache-Control` magic should be good enough to complete that.
 
-## Spill the beans!
+## Example cache-control configuration
 
 ### Caddy
 
