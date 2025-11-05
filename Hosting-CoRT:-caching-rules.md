@@ -4,7 +4,7 @@ https://mascaldotfr.github.io/CoRT is slow, because the site resources are store
 
 That leads to :rofl: stuff like issue [#20](https://github.com/mascaldotfr/CoRT/issues/20) where a player hasn't received a balance update, or if you're on Regnum's discord, [check this out](https://discord.com/channels/542061814704373782/542118747901788193/1415012659803324588) (*the javascript behind changed, but the accompanying CSS change hasn't*).
 
-Because I need to store API files anyway, there is a _faster_ copy at https://cort.thebus.top/CoRT/. It's not faster actually, it _feels_ faster because it has sensible caching options, and you're more likely to get the freshest update. Note that I experiment a lot there, so be careful.
+Because I need to store API files anyway, there is a _faster_ copy at https://cort.thebus.top/. It's not faster actually, it _feels_ faster because it has sensible caching options, and you're more likely to get the freshest update. Note that I experiment a lot there, so be careful.
 
 ## We mostly cache bust here
 
