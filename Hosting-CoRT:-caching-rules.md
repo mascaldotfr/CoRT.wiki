@@ -8,20 +8,18 @@ Because I need to store API files anyway, there is a _faster_ copy at https://co
 
 ## I tried things...
 
-### We don't cache bust here
+### We mostly cache bust here
 
 For starters on cache busting : https://www.keycdn.com/support/what-is-cache-busting
 
 I'm in this situation because CoRT was meant to be only a single page thing, so back in the day I saw no point in using something like [Vite](https://vite.dev/) to fix the issue. Also it has two drawbacks: 
 
-1. I lose the ability to modify CoRT from anywhere, requiring to have a full JS+npm stack installed, ports publicly opened (yeah, I sometimes use my own VPS to modify CoRT) etc. I don't want to lose that freedom.
+1. I lose the ability to modify CoRT from anywhere with minimal tooling
 2. The userbase is too small and the issue too rare to refactor everything from the ground up.
 
-### It's done
+Custom release tarballs (`CoRT-<version>.tar.gz`) include partial cache busting for versions > 2.1; by partial  it means that all top css (in html files) and javascript (html + js imports) have cache busting query parameters to avoid such issues. It's also what is served on Github Pages.
 
-On top of that, CoRT is considered feature complete as maintaining it (with the addition of discord bots and stuff) is already taking time. Changes will be minimal, as more [CLS](https://web.dev/articles/cls?hl=en) and JS performance issues have been fixed recently. Expect only bosses updates and balance changes from times to times.
-
-Some `Cache-Control` magic should be good enough.
+Some `Cache-Control` magic should be good enough to complete that.
 
 ## Spill the beans!
 
