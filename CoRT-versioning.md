@@ -20,7 +20,7 @@ Depending on how good you are with fiddling with code, only major releases requi
 |`<major>`| Required if there is no `-rc.N` added | Balance update, breaking API change¹ |
 |`<minor>`| Recommended | Monthly² updates with latest bug fixes and improvements |
 |`<patch>`| **Immediatly** if not 0 | Quick hotfix for something that severely breaks site functionalities that can't wait the next minor update. Should never happen. |
-| `<-rc.N>` | Not recommended, excepted for `-rc.1` with a balance update | Live tests, early balance updates |
+| `<-rc.N>` | Not recommended, excepted for `-rc.1` with a balance update (only ones to be put public) | Live tests, early balance updates |
 
 ### Foot notes
 
