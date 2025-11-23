@@ -8,7 +8,7 @@ CoRT versioning is mostly targeted to people hosting CoRT on managed webhosting 
 
 It's semver with patch level used differently, as patch level is too granular for CoRT:
 
-`<major>`.`<minor>`.`<patch>` (eventually followed by `-rc.N` for release candidates)
+`<major>`.`<minor>`.`<patch>` (eventually followed by `-{rc,beta,alpha}.N` for release candidates, betas and alphas)
 
 
 ## Rules
@@ -17,10 +17,10 @@ Depending on how good you are with fiddling with code, only major releases requi
 
 | What changed | Should upgrade ? | Examples |
 |---|---|---|
-|`<major>`| Required if there is no `-rc.N` added | Balance update, breaking API change¹ |
-|`<minor>`| Recommended | Monthly² updates with latest bug fixes and improvements |
-|`<patch>`| **Immediatly** if not 0 | Quick hotfix for something that severely breaks site functionalities that can't wait the next minor update. Should never happen. |
-| `<-rc.N>` | Not recommended, excepted for `-rc.1` with a balance update (only ones to be put public) | Live tests, early balance updates |
+|`major`| Required if there is no `-rc.N` added | Balance update, breaking API change¹ |
+|`minor`| Recommended | Monthly² updates with latest bug fixes and improvements |
+|`patch`| **Immediatly** if not 0 | Quick hotfix for something that severely breaks site functionalities that can't wait the next minor update. Should never happen. |
+|`-{rc,beta,alpha}.N`| Not recommended, excepted for `-rc.1` with a balance update (only ones to be put public) | Live tests, early balance updates |
 
 ### Foot notes
 
@@ -32,9 +32,19 @@ Depending on how good you are with fiddling with code, only major releases requi
 - You can follow releases through CoRT's ATOM feed at https://github.com/mascaldotfr/CoRT/releases.atom
 - On Unix-like system, if you have `jq` installed you can get the latest release through:
 ```shell
+# Only stable releases
+curl -s https://api.github.com/repos/mascaldotfr/CoRT/tags | jq -r 'map(select(.name | test("^(?!.*(?:alpha|beta|rc)).*$"; "i")))[0].name'
+
+# All releases, including rc, beta and alpha
 curl -s https://api.github.com/repos/mascaldotfr/CoRT/tags | jq '.[0].name'
 ```
 - On Windows, open powershell instead and use this:
 ```powershell
+# Only stable releases
+$tags = Invoke-RestMethod -Uri "https://api.github.com/repos/mascaldotfr/CoRT/tags" -UseBasicParsing
+$stableTag = $tags | Where-Object { $_.name -notmatch '(?i)(alpha|beta|rc)' } | Select-Object -First 1
+Write-Host $stableTag.name
+
+# All releases, including rc, beta and alpha
 Write-Host (Invoke-RestMethod -Uri "https://api.github.com/repos/mascaldotfr/CoRT/tags" -UseBasicParsing)[0].name
 ```
