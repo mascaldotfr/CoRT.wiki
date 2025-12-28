@@ -8,7 +8,7 @@ CoRT versioning is mostly targeted to people hosting CoRT on managed webhosting 
 
 It's semver with patch level used differently, as patch level is too granular for CoRT:
 
-`<major>`.`<minor>`.`<patch>` (eventually followed by `-{rc,beta,alpha}.N` for release candidates, betas and alphas)
+`<major>`.`<minor>`.`<patch>` (eventually followed by `-{rc,beta,alpha}.N` for release candidates, betas and alphas, or +itemN)
 
 
 ## Rules
@@ -21,6 +21,7 @@ Depending on how good you are with fiddling with code, only major releases requi
 |`minor`| Recommended | Monthly² updates with latest bug fixes and improvements |
 |`patch`| **Immediatly** if not 0 | Quick hotfix for something that severely breaks site functionalities that can't wait the next minor update. Should never happen. |
 |`-{rc,beta,alpha}.N`| Not recommended, excepted for `-rc.1` with a balance update (only ones to be put public) | Live tests, early balance updates |
+|`+itemN`| Never | Updates for https://mascaldotfr.github.io/CoRT only |
 
 ### Foot notes
 
