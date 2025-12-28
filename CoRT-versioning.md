@@ -8,7 +8,7 @@ CoRT versioning is mostly targeted to people hosting CoRT on managed webhosting 
 
 It's semver with patch level used differently, as patch level is too granular for CoRT:
 
-`<major>`.`<minor>`.`<patch>` (eventually followed by `-{rc,beta,alpha}.N` for release candidates, betas and alphas, or +itemN)
+`<major>`.`<minor>`.`<patch>` (eventually followed by `-{rc,beta,alpha}.N` for release candidates, betas and alphas, or `+itemN` for stable versions with special addons for the official CoRT.)
 
 
 ## Rules
