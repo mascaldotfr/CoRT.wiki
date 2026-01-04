@@ -18,5 +18,5 @@
 | Latest key events | https://cort.ovh/wstats#ws-last |
 | Last 7 days stats | https://cort.ovh/wstats#ws-7d-title |
 | Last 30 days stats | https://cort.ovh/wstats#ws-30d-title |
-| Last 90 days stats | https://cort.ovh/wstats#ws-30d-title |
+| Last 90 days stats | https://cort.ovh/wstats#ws-90d-title |
 | Graphs |  https://mascaldotfr.github.io/CoRT/wstats.html#ws-container-graphs |
