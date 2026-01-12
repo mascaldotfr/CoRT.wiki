@@ -16,7 +16,7 @@
 |Name | URL |
 |---|---|
 | Latest key events | https://cort.ovh/wstats#ws-last |
-| Last 7 days stats | https://cort.ovh/wstats#ws-7d-title |
-| Last 30 days stats | https://cort.ovh/wstats#ws-30d-title |
-| Last 90 days stats | https://cort.ovh/wstats#ws-90d-title |
+| Last 7 days stats | https://cort.ovh/wstats#ws-7d |
+| Last 30 days stats | https://cort.ovh/wstats#ws-30d |
+| Last 90 days stats | https://cort.ovh/wstats#ws-90d |
 | Graphs |  https://cort.ovh/wstats#ws-container-graphs |
