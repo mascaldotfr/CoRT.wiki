@@ -1,7 +1,6 @@
-_Given the US hostility towards Europe under the current US administration, I prefer to have backup plans in Europe, as Github is an US company, and some services provided by Github are not found elsewhere._
+_Given the US hostility towards Europe under the current US administration, I prefer to have backup plans in Europe, as Github is an US company and may terminate EU access, and some services provided by Github are not found elsewhere so CoRT is meant to stay here._
 
 _This is not a tinfoil hat conspiracy, even billions dollars company like [SAP](https://www.sap.com/germany/documents/2025/11/e2c5ec23-2c7f-0010-bca6-c68f7e60039b.html) are preparing for this._
-
 
 ## CoRT
 
