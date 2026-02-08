@@ -6,9 +6,9 @@ _This is not a tinfoil hat conspiracy, even billions dollars company like [SAP](
 
 | Role | URL |
 |---|---|
-| Official website :earth_americas:  | https://mascaldotfr.github.io/CoRT/ or shortened as https://cort.ovh |
+| Official website :earth_americas:  | https://mascaldotfr.github.io/CoRT/ |
 | Slower but fully independent backup site :fr: | https://cort.go.yo.fr/CoRT/ |
-| Self hosted with API server :fr: | https://cort.thebus.top |
+| Self hosted with API server :fr: | https://cort.ovh |
 
 ## Sentinel
 
