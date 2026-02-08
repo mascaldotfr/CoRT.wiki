@@ -6,13 +6,13 @@ _This is not a tinfoil hat conspiracy, even billions dollars company like [SAP](
 
 | Role | URL |
 |---|---|
-| Official website :earth_americas:  | https://mascaldotfr.github.io/CoRT/ |
+| Official website :fr: | https://cort.ovh |
 | Slower but fully independent backup site :fr: | https://cort.go.yo.fr/CoRT/ |
-| Self hosted with API server :fr: | https://cort.ovh |
+| ~~ex Official website :earth_americas:~~  | ~~https://mascaldotfr.github.io/CoRT/~~ |
 
 ## Sentinel
 
 | Role | URL |
 | --- | --- |
-| Official Page :earth_americas:  | https://mascaldotfr.github.io/sentinel |
+| Official Page :fr:  | https://sentinel.cort.ovh |
 | Slower but fully independent backup site :fr: | https://cort.go.yo.fr/sentinel |
